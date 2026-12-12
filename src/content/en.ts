@@ -477,7 +477,7 @@ export const en: Content = {
     },
     success: 'Thank you, your message has been sent. We will reply as soon as possible.',
     failure: 'Your message could not be sent. Please try again later.',
-    inactive: 'The contact form is not active yet, so no message can be sent for now. Our contact details will be published on this page very soon.',
+    inactive: `The contact form is not active yet, so no message can be sent for now. ${site.email ? `Please write to ${site.email} instead.` : 'Our contact details will be published on this page very soon.'}`,
     privacyLink: 'Read our privacy policy',
     locationTitle: 'Registered office',
     location: 'Paris, France',
