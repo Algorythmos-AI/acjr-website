@@ -55,7 +55,9 @@ const jsonLd = {
   foundingDate: site.foundingDate,
   address: { '@type': 'PostalAddress', addressLocality: site.city, addressCountry: 'FR' },
   ...(site.email ? { email: site.email } : {}),
+  ...(site.social.length ? { sameAs: site.social.map((s) => s.url) } : {}),
 };
+const xHandle = site.social.find((s) => s.name === 'X')?.handle;
 ---
 
 <!doctype html>
@@ -88,6 +90,7 @@ const jsonLd = {
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    {xHandle && <meta name="twitter:site" content={xHandle} />}
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>

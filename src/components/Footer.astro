@@ -4,6 +4,7 @@ import { ui } from '../i18n/ui';
 import { content } from '../content';
 import { site } from '../config/site';
 import { lockups } from '../config/brand';
+import Icon from './Icon.astro';
 
 interface Props {
   lang: Lang;
@@ -30,6 +31,21 @@ const columns: { title: string; keys: PageKey[] }[] = [
       <div class="footer-brand">
         <img src={logo.srcWhite} alt={c.home.eyebrow} width={logoWidth} height={logoHeight} />
         <p>{t.footerAbout}</p>
+        {
+          site.social.length > 0 && (
+            <ul class="footer-social" aria-label={t.followUs}>
+              {site.social.map((s) => (
+                <li>
+                  {/* noreferrer: this footer also sits on the Contact (safety) page. */}
+                  <a href={s.url} rel="me noopener noreferrer" aria-label={`${t.followUs}: ${s.name} ${s.handle}`}>
+                    <Icon name={s.name === 'X' ? 'x' : 'external'} size={18} />
+                    <span dir="ltr">{s.handle}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
       </div>
       {
         columns.map((col) => (
@@ -75,6 +91,16 @@ const columns: { title: string; keys: PageKey[] }[] = [
   }
   .footer-brand img { height: 3.5rem; width: auto; margin-bottom: var(--space-2); }
   .footer-brand p { max-width: 32rem; color: rgb(255 255 255 / 0.85); }
+  .footer-social { list-style: none; padding: 0; margin: var(--space-2) 0 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .footer-social a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding-inline: 0.25rem;
+    text-decoration: none;
+  }
+  .footer-social a:hover span { text-decoration: underline; }
   .footer-col h2 {
     font-family: var(--font-sans);
     font-size: 0.875rem;

@@ -33,6 +33,7 @@ const fr = {
   learnMore: 'En savoir plus',
   statutesRef: 'Statuts, art.',
   tagline: 'Justice, droits humains et redevabilité en Afrique',
+  followUs: "Suivre l’ACJR",
   footerAbout:
     "Association indépendante de défense des droits humains.",
   footerExplore: 'Explorer',
@@ -98,6 +99,7 @@ const en: Strings = {
   learnMore: 'Learn more',
   statutesRef: 'Statutes, art.',
   tagline: 'Justice, human rights and accountability in Africa',
+  followUs: 'Follow ACJR',
   footerAbout:
     'An independent human-rights association.',
   footerExplore: 'Explore',
@@ -161,6 +163,7 @@ const ar: Strings = {
   learnMore: 'اعرف المزيد',
   statutesRef: 'النظام الأساسي، المادة',
   tagline: 'العدالة وحقوق الإنسان والمساءلة في أفريقيا',
+  followUs: 'تابعوا المركز',
   footerAbout:
     'جمعية مستقلة للدفاع عن حقوق الإنسان.',
   footerExplore: 'استكشف',

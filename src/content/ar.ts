@@ -3,6 +3,8 @@ import { isolate, site, pendingText } from '../config/site.ts';
 
 /** True once ACJR can actually be reached (an email or a live form). */
 const canContact = Boolean(site.email || site.formEndpoint);
+/** The official X account, if one is configured. */
+const xAccount = site.social.find((s) => s.name === 'X');
 const p = pendingText.ar;
 
 /* Arabic (Modern Standard Arabic) translation of fr.ts. To be reviewed by a native speaker before launch. */
@@ -409,7 +411,7 @@ export const ar: Content = {
   news: {
     emptyTitle: 'لا توجد أخبار منشورة حتى الآن',
     emptyText: 'ستُنشر بياناتنا ومنشوراتنا الأولى في هذه الصفحة قريباً.',
-    followText: canContact ? 'للبقاء على اطلاع، راسلنا.' : 'ستُنشر بيانات الاتصال بنا قريباً في صفحة «اتصل بنا».',
+    followText: `${xAccount ? `تابعونا على X (\u2066${xAccount.handle}\u2069). ` : ''}${canContact ? 'للبقاء على اطلاع، راسلنا.' : 'ستُنشر بيانات الاتصال بنا قريباً في صفحة «اتصل بنا».'}`,
   },
 
   involved: {

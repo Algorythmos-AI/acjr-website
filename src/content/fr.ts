@@ -3,6 +3,8 @@ import { site, pendingText } from '../config/site.ts';
 
 /** True once ACJR can actually be reached (an email or a live form). */
 const canContact = Boolean(site.email || site.formEndpoint);
+/** The official X account, if one is configured. */
+const xAccount = site.social.find((s) => s.name === 'X');
 const p = pendingText.fr;
 
 /*
@@ -461,7 +463,7 @@ export const fr: Content = {
   news: {
     emptyTitle: 'Aucune actualité publiée pour le moment',
     emptyText: 'Nos premières déclarations et publications paraîtront prochainement sur cette page.',
-    followText: canContact ? 'Pour être informé, écrivez-nous.' : 'Nos coordonnées seront publiées prochainement sur la page Contact.',
+    followText: `${xAccount ? `Suivez-nous sur X (${xAccount.handle}). ` : ''}${canContact ? 'Pour être informé, écrivez-nous.' : 'Nos coordonnées seront publiées prochainement sur la page Contact.'}`,
   },
 
   // Art. 9–10 — members
