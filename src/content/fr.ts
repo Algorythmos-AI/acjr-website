@@ -524,7 +524,7 @@ export const fr: Content = {
     },
     success: 'Merci, votre message a bien été envoyé. Nous vous répondrons dans les meilleurs délais.',
     failure: 'Le message n’a pas pu être envoyé. Veuillez réessayer plus tard.',
-    inactive: 'Le formulaire de contact n’est pas encore activé : aucun message ne peut être envoyé pour le moment. Nos coordonnées seront publiées sur cette page très prochainement.',
+    inactive: `Le formulaire de contact n’est pas encore activé : aucun message ne peut être envoyé pour le moment. ${site.email ? `Écrivez-nous plutôt à ${site.email}.` : 'Nos coordonnées seront publiées sur cette page très prochainement.'}`,
     privacyLink: 'Consulter notre politique de confidentialité',
     locationTitle: 'Siège',
     location: 'Paris, France',

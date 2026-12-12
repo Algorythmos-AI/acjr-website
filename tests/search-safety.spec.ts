@@ -1,6 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { site } from '../src/config/site';
 import { gunzipSync } from 'node:zlib';
 import { languages, pagePath } from '../src/i18n/routes';
 import { ui } from '../src/i18n/ui';
@@ -122,9 +123,11 @@ test.describe('quick exit', () => {
     expect(referer).toBeUndefined();
   });
 
-  test('the victim card does not suggest a contact channel that does not exist yet', async ({ page }) => {
+  test('the victim card only suggests contacting us once a channel exists', async ({ page }) => {
     await page.goto('/en/');
-    await expect(page.locator('.path').first()).not.toContainText('send us');
+    const card = expect(page.locator('.path').first());
+    if (site.email || site.formEndpoint) await card.toContainText('send us');
+    else await card.not.toContainText('send us');
   });
 
   test('Esc twice leaves; once does not', async ({ page }) => {

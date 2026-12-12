@@ -17,7 +17,7 @@ export const site = {
   country: 'France',
   /** Publishable postal address (registered office or domiciliation), required by LCEN art. 1-1 I (formerly art. 6 III). */
   postalAddress: null as string | null,
-  email: null as string | null,
+  email: 'contact@acjr.org' as string | null,
   phone: null as string | null,
   /** Official accounts, shown in the footer and as schema.org sameAs. */
   social: [{ name: 'X', handle: '@acjr_paris', url: 'https://x.com/acjr_paris' }] as { name: string; handle: string; url: string }[],
