@@ -19,7 +19,8 @@ export const site = {
   postalAddress: null as string | null,
   email: null as string | null,
   phone: null as string | null,
-  social: [] as { name: string; url: string }[],
+  /** Official accounts, shown in the footer and as schema.org sameAs. */
+  social: [{ name: 'X', handle: '@acjr_paris', url: 'https://x.com/acjr_paris' }] as { name: string; handle: string; url: string }[],
   /** Where the safety "Leave this site" button goes: a neutral, widely used page. */
   quickExitUrl: 'https://www.google.com/',
   /** Hosting provider for the legal notice (LCEN). Address from vercel.com/legal/privacy-policy. */

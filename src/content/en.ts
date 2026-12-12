@@ -3,6 +3,8 @@ import { site, pendingText } from '../config/site.ts';
 
 /** True once ACJR can actually be reached (an email or a live form). */
 const canContact = Boolean(site.email || site.formEndpoint);
+/** The official X account, if one is configured. */
+const xAccount = site.social.find((s) => s.name === 'X');
 const p = pendingText.en;
 
 /* English translation of fr.ts. English carries the organisation's legal reference name. */
@@ -415,7 +417,7 @@ export const en: Content = {
   news: {
     emptyTitle: 'No news published yet',
     emptyText: 'Our first statements and publications will appear on this page soon.',
-    followText: canContact ? 'To stay informed, write to us.' : 'Our contact details will be published on the Contact page shortly.',
+    followText: `${xAccount ? `Follow us on X (${xAccount.handle}). ` : ''}${canContact ? 'To stay informed, write to us.' : 'Our contact details will be published on the Contact page shortly.'}`,
   },
 
   involved: {
