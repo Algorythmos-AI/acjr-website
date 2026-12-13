@@ -2,7 +2,8 @@
  * Organisation facts used across the site. Values set to null are not yet supplied by ACJR
  * and are rendered as "to be published shortly" — never replace them with invented data.
  */
-const rawEndpoint = (import.meta.env?.PUBLIC_FORMSPREE_ENDPOINT as string | undefined) ?? '';
+/** The contact form is live only when the build sets PUBLIC_CONTACT_FORM=on (see README). */
+const formOn = (import.meta.env?.PUBLIC_CONTACT_FORM as string | undefined) === 'on';
 
 export const site = {
   legalName: 'African Center for Justice Rights',
@@ -31,8 +32,8 @@ export const site = {
     phone: null as string | null,
     url: 'vercel.com',
   },
-  // The CSP only allows formspree.io, so anything else is treated as unset.
-  formEndpoint: /^https:\/\/formspree\.io\/f\/[A-Za-z0-9_-]+$/.test(rawEndpoint) ? rawEndpoint : null,
+  /** Same-site relay (api/contact.mjs) that sends through ACJR's Zoho Mail; null keeps the form disabled. */
+  formEndpoint: formOn ? '/api/contact' : null,
 };
 
 /** Shown where a legally required detail has not yet been supplied by ACJR. */

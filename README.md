@@ -70,7 +70,9 @@ To run the browser tests against a locally installed Chromium, set `PW_CHROMIUM=
 
 Copy `.env.example` to `.env`:
 - `SITE_URL`: the public URL, used for canonical links, hreflang and the sitemap.
-- `PUBLIC_FORMSPREE_ENDPOINT`: the contact form endpoint, `https://formspree.io/f/…` (anything else is ignored, since the CSP allows only formspree.io). While it is unset, the form is disabled and shows a notice.
+- `PUBLIC_CONTACT_FORM=on`: turns the contact form on. It posts to `/api/contact` (`api/contact.mjs`), a Vercel function in the Paris region that sends each message through ACJR's Zoho Mail to contact@acjr.org, with the visitor in Reply-To. While it is unset, the form is disabled and shows a notice pointing to contact@acjr.org.
+- `ZOHO_SMTP_USER` and `ZOHO_SMTP_PASS` (server only, mark them Sensitive): the Zoho mailbox that owns the contact@acjr.org alias, and an app-specific password for it (Zoho Mail → My account → Security → App passwords). Without them the endpoint answers 503 and sends nothing. `CONTACT_TO` optionally overrides the recipient.
+- Turn the form on only after both server variables are set, then redeploy: `PUBLIC_CONTACT_FORM` is read at build time.
 
 Security headers are in `vercel.json`, which also runs the leak guard as part of the Vercel build, so a leaky build cannot deploy. Astro adds a hash-based CSP to every page; hand-written inline scripts live in `src/config/inline-scripts.mjs` so their hashes are added automatically.
 

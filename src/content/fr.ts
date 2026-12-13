@@ -497,7 +497,7 @@ export const fr: Content = {
     intro: 'Pour toute question, demande de partenariat ou d’adhésion, utilisez le formulaire ci-dessous.',
     safetyTitle: 'Victimes et témoins : votre sécurité d’abord',
     safety: [
-      'Ce formulaire n’est pas un canal sécurisé : il n’est pas chiffré de bout en bout et les messages transitent par un prestataire établi aux États-Unis (Formspree).',
+      'Ce formulaire n’est pas un canal sécurisé : il n’est pas chiffré de bout en bout. Les messages transitent par notre hébergeur, Vercel (société établie aux États-Unis), puis sont remis par courriel à notre messagerie Zoho Mail.',
       'N’y décrivez aucun fait subi ou observé, n’indiquez ni nom de personne, ni lieu, ni date, et n’envoyez ni preuves, ni photos, ni vidéos. Vous pouvez utiliser un pseudonyme dans le champ « Nom ».',
       'Utilisez un appareil, une connexion et une adresse électronique que vous seul contrôlez : notre réponse arrivera dans cette boîte. Utilisez la navigation privée et effacez votre historique si nécessaire. Ces conseils valent aussi pour les messages envoyés par courriel.',
       'Indiquez simplement comment et quand vous joindre en sécurité ; nous chercherons à vous recontacter par un canal adapté, sans pouvoir garantir de délai.',
@@ -523,7 +523,7 @@ export const fr: Content = {
       consent: 'Cochez la case de consentement pour envoyer le message.',
     },
     success: 'Merci, votre message a bien été envoyé. Nous vous répondrons dans les meilleurs délais.',
-    failure: 'Le message n’a pas pu être envoyé. Veuillez réessayer plus tard.',
+    failure: `Le message n’a pas pu être envoyé. Veuillez réessayer plus tard${site.email ? ` ou écrire à ${site.email}` : ''}.`,
     inactive: `Le formulaire de contact n’est pas encore activé : aucun message ne peut être envoyé pour le moment. ${site.email ? `Écrivez-nous plutôt à ${site.email}.` : 'Nos coordonnées seront publiées sur cette page très prochainement.'}`,
     privacyLink: 'Consulter notre politique de confidentialité',
     locationTitle: 'Siège',
@@ -602,19 +602,19 @@ export const fr: Content = {
       {
         title: 'Destinataires et sous-traitants',
         body: [
-          'Vos données ne sont jamais vendues. Elles ne sont transmises qu’aux sous-traitants mentionnés ici : Vercel Inc. pour l’hébergement et Formspree Inc. pour l’acheminement des messages du formulaire. Elles ne sont lues que par les membres habilités de l’association.',
+          'Vos données ne sont jamais vendues. Elles ne sont transmises qu’aux sous-traitants mentionnés ici : Vercel Inc. pour l’hébergement et l’acheminement des messages du formulaire, et Zoho (Zoho Mail, dans son centre de données de l’Union européenne) pour notre messagerie. Elles ne sont lues que par les membres habilités de l’association.',
         ],
       },
       {
         title: 'Transferts hors de l’Union européenne',
         body: [
-          'Vercel Inc. et Formspree Inc. sont établis aux États-Unis. Les transferts vers Vercel reposent sur le cadre de protection des données UE–États-Unis (Data Privacy Framework), auquel Vercel déclare adhérer.',
-          'Les garanties applicables aux transferts vers Formspree seront précisées ici avant l’activation du formulaire.',
+          'Vercel Inc. est établie aux États-Unis. Les transferts vers Vercel reposent sur le cadre de protection des données UE–États-Unis (Data Privacy Framework), auquel Vercel déclare adhérer. Le relais du formulaire s’exécute dans la région de Paris de Vercel.',
+          'Nos courriels, y compris les messages du formulaire, sont conservés par Zoho Mail dans son centre de données de l’Union européenne.',
         ],
       },
       {
         title: 'Durée de conservation',
-        body: ['Les messages sont supprimés au plus tard 12 mois après le dernier échange, y compris de l’espace Formspree et de nos messageries.'],
+        body: ['Les messages sont supprimés au plus tard 12 mois après le dernier échange, y compris de nos messageries. Le relais du formulaire ne conserve aucune copie des messages.'],
       },
       {
         title: 'Cookies et mesure d’audience',
