@@ -40,8 +40,8 @@ Until these are supplied, the legal notice and privacy policy say "à communique
 - [ ] **A publisher phone number** (`site.phone`).
 - [ ] **The host's phone number** (`site.host.phone`). Vercel does not publish one; confirm it with Vercel, or name a host that does.
 - [ ] **The contact form relay (Zoho Mail).** Before turning it on (`PUBLIC_CONTACT_FORM=on`):
-  - confirm which Zoho company is the processor for the EU data centre, and name it in the privacy policy (it currently says « Zoho (Zoho Mail, EU data centre) »);
-  - sign Zoho's data processing addendum (request it from legal@zohocorp.com, stating the EU data centre);
+  - [x] processor named in the privacy policy: Zoho Corporation B.V. (the Netherlands), the contracting entity Zoho lists for EEA customers (zoho.com/legal/zoho-contracting-entities.html);
+  - [ ] sign Zoho's data processing addendum: requested from legal@zohocorp.com on 13 December 2026, from grein@pdto.org; sign it when Zoho replies;
   - confirm the privacy-policy wording on Vercel relaying messages from its Paris region.
 - [ ] **Message retention**: confirm the 12-month period stated in the privacy policy.
 

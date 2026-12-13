@@ -602,7 +602,7 @@ export const fr: Content = {
       {
         title: 'Destinataires et sous-traitants',
         body: [
-          'Vos données ne sont jamais vendues. Elles ne sont transmises qu’aux sous-traitants mentionnés ici : Vercel Inc. pour l’hébergement et l’acheminement des messages du formulaire, et Zoho (Zoho Mail, dans son centre de données de l’Union européenne) pour notre messagerie. Elles ne sont lues que par les membres habilités de l’association.',
+          'Vos données ne sont jamais vendues. Elles ne sont transmises qu’aux sous-traitants mentionnés ici : Vercel Inc. pour l’hébergement et l’acheminement des messages du formulaire, et Zoho Corporation B.V. (Pays-Bas ; Zoho Mail, centre de données de l’Union européenne) pour notre messagerie. Elles ne sont lues que par les membres habilités de l’association.',
         ],
       },
       {

@@ -552,7 +552,7 @@ export const en: Content = {
       {
         title: 'Recipients and processors',
         body: [
-          'Your data is never sold. It is passed only to the processors listed here: Vercel Inc. for hosting and for relaying form messages, and Zoho (Zoho Mail, on its European Union data centre) for our e-mail inbox. Only authorised members of the association read it.',
+          'Your data is never sold. It is passed only to the processors listed here: Vercel Inc. for hosting and for relaying form messages, and Zoho Corporation B.V. (the Netherlands; Zoho Mail, European Union data centre) for our e-mail inbox. Only authorised members of the association read it.',
         ],
       },
       {
