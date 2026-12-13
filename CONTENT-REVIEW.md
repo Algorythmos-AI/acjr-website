@@ -39,10 +39,10 @@ Until these are supplied, the legal notice and privacy policy say "à communique
 - [ ] **A publishable postal address** (`site.postalAddress`): the registered office or a domiciliation address. Associations cannot use the LCEN anonymity option.
 - [ ] **A publisher phone number** (`site.phone`).
 - [ ] **The host's phone number** (`site.host.phone`). Vercel does not publish one; confirm it with Vercel, or name a host that does.
-- [ ] **The Formspree endpoint** (`PUBLIC_FORMSPREE_ENDPOINT`, format `https://formspree.io/f/…`). Before activating it:
-  - confirm Formspree's legal basis for US transfers (DPF or SCCs) and add it to the privacy policy;
-  - turn off reCAPTCHA in the Formspree dashboard, because it sets third-party cookies and the no-JS fallback posts straight to formspree.io;
-  - sign Formspree's data processing agreement (DPA), which the privacy policy needs in order to call Formspree a processor (« sous-traitant »).
+- [ ] **The contact form relay (Zoho Mail).** Before turning it on (`PUBLIC_CONTACT_FORM=on`):
+  - confirm which Zoho company is the processor for the EU data centre, and name it in the privacy policy (it currently says « Zoho (Zoho Mail, EU data centre) »);
+  - sign Zoho's data processing addendum (request it from legal@zohocorp.com, stating the EU data centre);
+  - confirm the privacy-policy wording on Vercel relaying messages from its Paris region.
 - [ ] **Message retention**: confirm the 12-month period stated in the privacy policy.
 
 ## Client decisions (open)

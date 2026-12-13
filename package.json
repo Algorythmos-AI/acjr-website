@@ -22,7 +22,7 @@
     "test:e2e": "playwright test",
     "check": "npm run check:types && npm run check:content && npm run check:contrast && npm run build && npm run build:drafts && npm run build:fixtures && npm run check:leaks && npm run check:csp && npm run check:budgets && npm run check:html && npm run check:links && npm run test:e2e && npm run check:lighthouse",
     "build:fixtures": "node scripts/make-news-fixtures.mjs && NEWS_DIR=./.fixtures/news astro build --outDir dist-fixtures && node scripts/build-search-index.mjs dist-fixtures",
-    "build:drafts": "SHOW_DRAFTS=1 PUBLIC_FORMSPREE_ENDPOINT=https://formspree.io/f/test-endpoint astro build --outDir dist-drafts && node scripts/build-search-index.mjs dist-drafts",
+    "build:drafts": "SHOW_DRAFTS=1 PUBLIC_CONTACT_FORM=on astro build --outDir dist-drafts && node scripts/build-search-index.mjs dist-drafts",
     "check:lighthouse": "node scripts/check-lighthouse.mjs"
   },
   "devDependencies": {
@@ -40,6 +40,7 @@
     "@fontsource/noto-naskh-arabic": "^5.3.0",
     "@fontsource/noto-sans-arabic": "^5.3.0",
     "@fontsource/roboto": "^5.3.0",
-    "astro": "^7.4.1"
+    "astro": "^7.4.1",
+    "nodemailer": "^7.0.13"
   }
 }

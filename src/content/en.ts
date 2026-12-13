@@ -450,7 +450,7 @@ export const en: Content = {
     intro: 'For questions, partnership or membership requests, please use the form below.',
     safetyTitle: 'Victims and witnesses: your safety comes first',
     safety: [
-      'This form is not a secure channel: it is not end-to-end encrypted, and messages pass through a US-based provider (Formspree).',
+      'This form is not a secure channel: it is not end-to-end encrypted. Messages pass through our host, Vercel (a US company), and are delivered by e-mail to our Zoho Mail inbox.',
       'Do not describe what you experienced or witnessed, give people’s names, places or dates, or send evidence, photos or videos. You may use a pseudonym in the Name field.',
       'Use a device, connection and email account that only you control: our reply will arrive in that inbox. Use private browsing and clear your history if necessary. This advice also applies to messages sent by email.',
       'Simply tell us how and when you can be reached safely. We will try to contact you through a suitable channel, but cannot guarantee a response time.',
@@ -476,7 +476,7 @@ export const en: Content = {
       consent: 'Tick the consent box to send your message.',
     },
     success: 'Thank you, your message has been sent. We will reply as soon as possible.',
-    failure: 'Your message could not be sent. Please try again later.',
+    failure: `Your message could not be sent. Please try again later${site.email ? ` or write to ${site.email}` : ''}.`,
     inactive: `The contact form is not active yet, so no message can be sent for now. ${site.email ? `Please write to ${site.email} instead.` : 'Our contact details will be published on this page very soon.'}`,
     privacyLink: 'Read our privacy policy',
     locationTitle: 'Registered office',
@@ -552,19 +552,19 @@ export const en: Content = {
       {
         title: 'Recipients and processors',
         body: [
-          'Your data is never sold. It is passed only to the processors listed here: Vercel Inc. for hosting and Formspree Inc. for delivering form messages. Only authorised members of the association read it.',
+          'Your data is never sold. It is passed only to the processors listed here: Vercel Inc. for hosting and for relaying form messages, and Zoho (Zoho Mail, on its European Union data centre) for our e-mail inbox. Only authorised members of the association read it.',
         ],
       },
       {
         title: 'Transfers outside the European Union',
         body: [
-          'Vercel Inc. and Formspree Inc. are based in the USA. Transfers to Vercel rely on the EU–US Data Privacy Framework, in which Vercel states it participates.',
-          'The safeguards for transfers to Formspree will be set out here before the form is activated.',
+          'Vercel Inc. is based in the USA. Transfers to Vercel rely on the EU–US Data Privacy Framework, in which Vercel states it participates. The form relay runs in Vercel’s Paris region.',
+          'Our e-mail, including form messages, is stored by Zoho Mail in its European Union data centre.',
         ],
       },
       {
         title: 'Retention',
-        body: ['Messages are deleted no later than 12 months after the last exchange, including from Formspree and our mailboxes.'],
+        body: ['Messages are deleted no later than 12 months after the last exchange, including from our mailboxes. The form relay keeps no copy of messages.'],
       },
       {
         title: 'Cookies and analytics',

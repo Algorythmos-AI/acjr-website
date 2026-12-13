@@ -145,11 +145,13 @@ test('contact form is disabled while no endpoint is configured', async ({ page }
   }
 });
 
-// The drafts build sets a test Formspree endpoint; the request is intercepted, never sent.
+// The drafts build turns the form on; requests to the relay are intercepted, never sent.
 test('contact form validates and reports a successful send', async ({ page }) => {
   let posted = 0;
-  await page.route('https://formspree.io/**', (route) => {
+  let body = '';
+  await page.route('**/api/contact', (route) => {
     posted++;
+    body = route.request().postData() ?? '';
     return route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' });
   });
   await page.goto('http://localhost:4412/en/contact/');
@@ -169,6 +171,31 @@ test('contact form validates and reports a successful send', async ({ page }) =>
   await expect(summary).toBeHidden();
   await expect(page.locator('.form-status')).toHaveText('Thank you, your message has been sent. We will reply as soon as possible.');
   expect(posted).toBe(1);
+  for (const part of ['name="name"', 'test@example.org', 'name="consent"', 'name="language"']) expect(body).toContain(part);
+  await expect(page.locator('#cf-message')).toHaveValue('');
+});
+
+test('contact form keeps the message and offers the e-mail address when sending fails', async ({ page }) => {
+  await page.route('**/api/contact', (route) => route.fulfill({ status: 502, contentType: 'application/json', body: '{"ok":false}' }));
+  await page.goto('http://localhost:4412/en/contact/');
+  await page.fill('#cf-name', 'Test');
+  await page.fill('#cf-email', 'test@example.org');
+  await page.fill('#cf-message', 'Hello');
+  await page.check('#cf-consent');
+  await page.getByRole('button', { name: 'Send message' }).click();
+  await expect(page.locator('.form-status')).toHaveText('Your message could not be sent. Please try again later or write to contact@acjr.org.');
+  await expect(page.locator('#cf-message')).toHaveValue('Hello');
+  await expect(page.getByRole('button', { name: 'Send message' })).toBeEnabled();
+});
+
+test('contact form posts to the same-site relay and shows the no-JS result', async ({ page }) => {
+  await page.goto('http://localhost:4412/fr/contact/');
+  await expect(page.locator('.contact-form')).toHaveAttribute('action', '/api/contact');
+  await expect(page.locator('.contact-form')).toHaveAttribute('method', 'post');
+  await expect(page.locator('#form-sent')).toBeHidden();
+  await page.goto('http://localhost:4412/fr/contact/#form-sent');
+  await expect(page.locator('#form-sent')).toBeVisible();
+  await expect(page.locator('#form-failed')).toBeHidden();
 });
 
 test('root redirects to a language', async ({ page }) => {
